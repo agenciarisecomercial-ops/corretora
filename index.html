@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Arrancada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e animado, de corretor que sabe vender; frases curtas, ação direta.
+   IDEA: a semana é uma obra: cada passo marcado levanta um pedaço da casa até a placa virar VENDIDO.
+   PICTURE: casa em SVG que se constrói com o progresso; carimbo de VENDIDO quando um dia fecha.
+   COLOUR and TYPE: verde-petróleo de porta, areia de terreno, laranja-telha de acento; Barlow Condensed de placa + Barlow.
+   LAYOUT: faixa petróleo com casa e progresso, trilho de dias, checklists, metas, roteiros, captação, proprietários, regras. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8F4,#111615);--ink:light-dark(#1B2422,#ECE8E0);--mut:light-dark(#5C6664,#A2AAA7);
+--card:light-dark(#FFFFFF,#192120);--line:light-dark(#E5DED2,#2A3432);--sand:light-dark(#EFE6D7,#1D2624);
+--teal:light-dark(#0F4C47,#0E3F3B);--teal2:light-dark(#0B3936,#0A2E2B);--on:#F4F0E8;--tile:light-dark(#DC5230,#F06A43);
+--tileSoft:light-dark(#FBE3D9,#3A2219);--ok:light-dark(#0F4C47,#5FC3B4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 .6em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tile);outline-offset:2px;border-radius:6px}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:var(--teal2);color:var(--on)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.brand{font:800 22px "Barlow Condensed";letter-spacing:.2px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;opacity:.95;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#9AA5A3}
+.live.on .dot{background:#6EE0C9;box-shadow:0 0 0 0 #6EE0C988;animation:pulse 2s infinite}
+.live.off .dot{background:var(--tile)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #6EE0C900}100%{box-shadow:0 0 0 0 #6EE0C900}}
+.me{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff55;display:none}
+nav.sec{background:var(--teal);color:var(--on);border-top:1px solid #ffffff1a}
+nav.sec .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.sec a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;opacity:.85}
+nav.sec a:hover{background:#ffffff1a;opacity:1}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll a{flex:none}
+
+/* hero */
+.hero{background:var(--teal);color:var(--on);padding-top:clamp(24px,3vw,44px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kicker{font-weight:600;opacity:.8;margin-bottom:10px}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.92;margin-top:14px}
+.big{display:flex;align-items:baseline;gap:14px;margin:22px 0 6px;flex-wrap:wrap}
+.pct{font:800 clamp(64px,9vw,104px)/0.9 "Barlow Condensed";color:#fff}
+.pctl{font-size:17px;opacity:.9}
+.stage{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:clamp(24px,3vw,44px)}
+.bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:4px 0 16px;max-width:460px}
+.bar i{display:block;height:100%;width:0;background:var(--tile);border-radius:99px;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.housebox{position:relative;align-self:stretch;display:flex;align-items:flex-end}
+.house{width:100%;height:auto;display:block;max-height:420px}
+.part{opacity:0;transform:translateY(-18px) scale(.96);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .6s ease,transform .8s cubic-bezier(.2,1.5,.4,1)}
+.part.on{opacity:1;transform:none}
+.win{fill:#BFD9D5;transition:fill 1s}
+.lit .win{fill:#FFD46E}
+.glow{opacity:0;transition:opacity 1s}.lit .glow{opacity:.55}
+.nm{font:700 17px "Barlow Condensed";fill:#F4F0E8}
+.bt1,.bt2{font:800 28px "Barlow Condensed";fill:#DC5230;letter-spacing:.5px}.bt2{fill:#0F4C47}
+.bubble{transform-box:fill-box;transform-origin:10% 100%;animation:shout 2.4s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes shout{0%,55%,100%{transform:scale(1) rotate(0)}62%{transform:scale(1.12) rotate(-3deg)}70%{transform:scale(.97) rotate(2deg)}78%{transform:scale(1.04) rotate(-1deg)}}
+.pp{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.arm{transform-box:fill-box;transform-origin:0% 100%;animation:joia 1.4s ease-in-out infinite}
+@keyframes joia{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}55%{transform:rotate(6deg)}}
+.sold .bubble{animation-duration:1.1s}
+#signTxt{font:800 15px "Barlow Condensed";letter-spacing:.5px}
+.sold #signBoard{fill:var(--tile)}.sold #signTxt{fill:#fff}
+.sold #sign{animation:wob .8s ease}
+@keyframes wob{30%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}}
+
+/* papéis */
+.roles{background:var(--sand)}
+.roles .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.role b{font:700 24px "Barlow Condensed";display:block}
+.role span{color:var(--tile);font-weight:600;font-size:15px}
+.role p{margin:.5em 0 0;color:var(--mut);font-size:15.5px}
+
+/* trilho de dias */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.dcard{flex:0 0 min(200px,46%);scroll-snap-align:start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;transition:transform .2s,border-color .2s}
+.dcard:hover{transform:translateY(-3px);border-color:var(--tile)}
+.dcard .dw{font:800 26px "Barlow Condensed"}
+.dcard .dd{color:var(--mut);font-size:14px}
+.dcard .dt{font-weight:600;font-size:15px;margin:6px 0 10px;line-height:1.3;min-height:2.6em}
+.mini{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.mini i{display:block;height:100%;width:0;background:var(--ok);transition:width .7s}
+.dcard .dn{font-size:13px;color:var(--mut);margin-top:6px}
+.today{border-color:var(--tile);box-shadow:0 0 0 2px var(--tile) inset}
+.tag{position:absolute;top:12px;right:12px;background:var(--tile);color:#fff;font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px}
+.dcard.full .mini i{background:var(--tile)}
+
+/* dias */
+.day{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:22px;overflow:hidden;position:relative}
+.dhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 22px;background:var(--sand);border-bottom:1px solid var(--line)}
+.dbadge{background:var(--teal);color:var(--on);border-radius:14px;padding:8px 14px;text-align:center;min-width:78px}
+.dbadge b{display:block;font:800 26px/1 "Barlow Condensed"}.dbadge small{font-size:13px;opacity:.85}
+.dgoal{color:var(--mut);font-size:15.5px;margin-top:4px}
+.dcount{font:700 22px "Barlow Condensed";white-space:nowrap}
+.dbody{padding:10px 14px 18px}
+ul.list{list-style:none;margin:0;padding:0}
+.it{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;width:100%;padding:11px 10px;border-radius:12px;cursor:pointer;min-height:44px;transition:background .15s}
+.it:hover{background:var(--sand)}
+.it:focus-visible{outline:3px solid var(--tile);outline-offset:-2px}
+.cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--mut);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .25s;margin-top:1px}
+.cb svg{width:18px;height:18px}
+.cb path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .05s}
+.it[aria-checked=true] .cb{background:var(--tile);border-color:var(--tile);transform:scale(1.06)}
+.it[aria-checked=true] .cb path{stroke-dashoffset:0}
+.tx{line-height:1.45;transition:color .3s}
+.it[aria-checked=true] .tx{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--tile) 60%,transparent)}
+.who{grid-column:2;font-size:13px;color:var(--mut);min-height:0}
+.who:empty{display:none}
+.stamp{position:absolute;right:28px;bottom:22px;font:800 30px "Barlow Condensed";color:var(--tile);border:4px solid var(--tile);border-radius:10px;padding:2px 14px;transform:rotate(-10deg) scale(2.2);opacity:0;pointer-events:none;letter-spacing:1px}
+.day.done .stamp{opacity:.9;transform:rotate(-10deg) scale(1)}
+.day.done.anim .stamp{animation:stamp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{0%{opacity:0;transform:rotate(-10deg) scale(2.4)}100%{opacity:.9;transform:rotate(-10deg) scale(1)}}
+.sub{font:700 20px "Barlow Condensed";margin:16px 10px 4px}
+.panel{margin:12px 10px 4px;background:var(--sand);border-radius:16px;padding:16px 18px}
+.panel h4{margin:0 0 10px;font-size:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
+input,select{font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;width:100%}
+input:focus,select:focus{border-color:var(--tile);outline:none}
+.pctin{display:flex;align-items:center;gap:6px}.pctin input{text-align:right}
+.sum{font-size:14px;margin-top:8px;font-weight:600}.sum.bad{color:var(--tile)}
+.quote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px 16px;white-space:pre-line;font-size:16px}
+.ph{background:var(--tileSoft);color:inherit;border-radius:5px;padding:0 4px;font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--teal);background:var(--teal);color:var(--on);font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+
+/* metas */
+.metas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.meta .mt{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.meta .mv{font:800 30px "Barlow Condensed";white-space:nowrap}
+.meta .mv small{font-size:18px;color:var(--mut)}
+.meta .mini{height:8px;margin-top:8px}
+.meta.hit{border-color:var(--tile)}.meta.hit .mini i{background:var(--tile)}
+.meta .src{font-size:13px;color:var(--mut);margin-top:6px}
+
+/* roteiros */
+.scripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.script{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.script .quote{flex:1}
+details.obj{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+details.obj summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
+details.obj summary::after{content:"+";font:800 24px "Barlow Condensed";color:var(--tile);transition:transform .25s}
+details.obj[open] summary::after{transform:rotate(45deg)}
+details.obj p{padding:0 18px 16px;margin:0;color:var(--mut)}
+
+/* captação */
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.capc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.capc ul{margin:10px 0 0;padding-left:18px}.capc li{margin:6px 0}
+.capc h3{color:var(--teal)}
+:root[data-theme=dark] .capc h3{color:var(--ok)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .capc h3{color:var(--ok)}}
+
+/* proprietários */
+.crm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:18px;align-items:start}
+.formc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+.funnel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:15px;margin:7px 0}
+.fr .fb{height:22px;background:var(--sand);border-radius:6px;overflow:hidden}
+.fr .fb i{display:block;height:100%;background:var(--teal);width:0;transition:width .7s;border-radius:6px}
+.fr:last-child .fb i{background:var(--tile)}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;font-weight:600;min-height:36px}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.owners{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.own{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.own .on1{font-weight:700;font-size:17px}
+.own .meta2{font-size:14px;color:var(--mut)}
+.own .nx{font-size:14.5px}
+.own .ft{display:flex;gap:8px;align-items:center;margin-top:4px}
+.own select{min-height:38px;padding:6px 10px;font-size:15px}
+.del{border:0;background:none;color:var(--mut);cursor:pointer;min-width:44px;min-height:38px;border-radius:8px;font-weight:600;font-size:14px}
+.del:hover,.del.arm{color:var(--tile)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+
+/* regras */
+.rules{background:var(--teal);color:var(--on)}
+.rules .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.rules ol{margin:16px 0 0;padding-left:22px}.rules li{margin:10px 0}
+.rules b{color:#FFC4AF}
+.note{font-size:14px;opacity:.8;margin-top:18px}
+.who-am-i{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.who-am-i select{min-height:34px;padding:4px 8px;font-size:15px;border-radius:9px;background:#ffffff1a;color:var(--on);border:1px solid #ffffff40;width:auto}
+.who-am-i select option{color:#111}
+.who-am-i.need select{border-color:var(--tile);box-shadow:0 0 0 2px var(--tile)}
+footer{padding:22px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center}
+.banner{display:none;background:var(--tileSoft);color:var(--ink);padding:10px max(5vw,16px);font-size:15px;text-align:center}
+.banner.show{display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:.3s;z-index:50;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+ .hero .wrap,.rules .wrap,.crm{grid-template-columns:minmax(0,1fr)}
+ .housebox{order:-1;max-width:520px;width:100%;margin:0 auto}
+ .roles .wrap,.cap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+ .dhead{grid-template-columns:auto minmax(0,1fr);padding:16px}
+ .dcount{grid-column:1/-1}
+ .stamp{bottom:16px;right:16px;font-size:24px}
+ .fr{grid-template-columns:110px minmax(0,1fr) 32px;font-size:14px}
+ .live span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10" fill="none" stroke="#F06A43" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14v12h16V14" fill="none" stroke="#F4F0E8" stroke-width="3" stroke-linejoin="round"/><path d="M14 26v-7h4v7" fill="#F4F0E8"/></svg>Plano de Arrancada</div>
+  <div class="live" id="live" role="status"><i class="dot"></i><span id="liveTx">Conectando…</span></div>
+  <label class="who-am-i">Você é<select id="quem" aria-label="Quem está usando"><option value="">escolha</option><option>Gabriel</option><option>Calebe</option></select></label>
+</div>
+<nav class="sec" aria-label="Seções"><div class="scroll">
+  <a href="#semana">Semana</a><a href="#metas">Metas</a><a href="#roteiros">Roteiros</a><a href="#captacao">Visita de captação</a><a href="#proprietarios">Proprietários</a><a href="#regras">Regras</a>
+</div></nav>
+</header>
+<div class="banner" id="banner"></div>
+
+
+<section class="band hero"><div class="wrap">
+  <div>
+    <div class="kicker">Gabriel e Calebe · Semana de 1 a 6 de dezembro</div>
+    <h1>Da ideia ao primeiro imóvel no ar</h1>
+    <p class="lead">Cada passo que vocês marcam aqui salva na hora e aparece para os dois. Conforme a semana anda, a casa vai subindo. No último passo, a placa vira VENDIDO.</p>
+    <div class="big"><span class="pct" id="pct">0%</span><span class="pctl" id="pctl">0 de 0 passos</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="stage" id="stage">Terreno limpo</div>
+  </div>
+  <div class="housebox">
+    <svg class="house" id="house" viewBox="0 0 600 340" role="img" aria-label="Gabriel e Calebe dando joinha ao lado da casa que se constrói conforme o progresso">
+      <ellipse cx="300" cy="342" rx="296" ry="62" fill="#0B3936"/>
+      <g transform="translate(150 12)">
+      <path class="part" data-at=".72" d="M196 320 L208 262 L232 262 L244 320Z" fill="#C9BCA6"/>
+      <rect class="part" data-at=".03" x="92" y="248" width="236" height="16" rx="3" fill="#8F8A80"/>
+      <rect class="part" data-at=".46" x="262" y="98" width="22" height="48" fill="#9C3B22"/>
+      <g class="part" data-at=".16"><rect x="102" y="160" width="216" height="90" fill="#F3EEE4"/><rect x="102" y="160" width="216" height="10" fill="#E3DACB"/></g>
+      <polygon class="part" data-at=".32" points="84,166 210,88 336,166" fill="#DC5230"/>
+      <polygon class="part" data-at=".32" points="84,166 210,88 214,92 92,168" fill="#F07B5A"/>
+      <g class="part" data-at=".56"><rect x="192" y="196" width="38" height="54" rx="3" fill="#0F4C47"/><circle cx="222" cy="225" r="2.6" fill="#F4D58D"/></g>
+      <g class="part" data-at=".64" id="wins">
+        <ellipse class="glow" cx="146" cy="196" rx="40" ry="30" fill="#FFD46E"/><ellipse class="glow" cx="276" cy="196" rx="40" ry="30" fill="#FFD46E"/>
+        <rect class="win" x="124" y="180" width="44" height="34" rx="2"/><rect class="win" x="254" y="180" width="44" height="34" rx="2"/>
+        <path d="M146 180v34M124 197h44M276 180v34M254 197h44" stroke="#0F4C47" stroke-width="3"/>
+      </g>
+      <g class="part" data-at=".8"><circle cx="352" cy="256" r="12" fill="#4E9372"/><circle cx="338" cy="260" r="9" fill="#3E7B5E"/></g>
+      <g class="part" data-at=".08" id="sign" style="transform-origin:398px 268px">
+        <rect x="395" y="200" width="6" height="68" fill="#E8E1D4"/>
+        <rect id="signBoard" x="354" y="184" width="84" height="34" rx="4" fill="#F4F0E8" stroke="#DC5230" stroke-width="3"/>
+        <text id="signTxt" x="396" y="207" text-anchor="middle" fill="#DC5230">VENDE-SE</text>
+      </g>
+      </g>
+      <g class="bubble">
+        <path d="M392 8 H566 a14 14 0 0 1 14 14 V70 a14 14 0 0 1 -14 14 H436 L404 112 L414 84 H392 a14 14 0 0 1 -14 -14 V22 a14 14 0 0 1 14 -14Z" fill="#fff" stroke="#DC5230" stroke-width="3"/>
+        <text x="479" y="42" text-anchor="middle" class="bt1">VENDEMOS,</text>
+        <text x="479" y="72" text-anchor="middle" class="bt2">CARALHO!</text>
+      </g>
+      
+      <g transform="translate(62 300)"><g class="pp" style="animation-delay:0s">
+        <rect x="-14" y="-52" width="12" height="50" rx="4" fill="#1E2B33"/><rect x="2" y="-52" width="12" height="50" rx="4" fill="#1E2B33"/>
+        <rect x="-18" y="-7" width="17" height="8" rx="4" fill="#121212"/><rect x="1" y="-7" width="17" height="8" rx="4" fill="#121212"/>
+        <rect x="-31" y="-104" width="11" height="46" rx="5.5" fill="#DC5230"/><circle cx="-25.5" cy="-57" r="6.5" fill="#C98D64"/>
+        <rect x="-23" y="-112" width="46" height="66" rx="17" fill="#DC5230"/>
+        <g class="arm" style="animation-delay:0s">
+          <path d="M16 -102 L31 -134" stroke="#DC5230" stroke-width="12" stroke-linecap="round"/>
+          <rect x="22" y="-150" width="19" height="17" rx="6" fill="#C98D64"/>
+          <rect x="27.5" y="-165" width="8" height="18" rx="4" fill="#C98D64"/>
+          <path d="M23 -144h17M23 -139h17" stroke="#00000030" stroke-width="1.5"/>
+        </g>
+        <rect x="-6" y="-120" width="12" height="10" fill="#C98D64"/>
+        <circle cx="0" cy="-134" r="20" fill="#C98D64"/>
+        <path d="M-20 -138 Q-19 -160 0 -158 Q20 -160 20 -138 Q12 -150 -2 -148 Q-14 -149 -20 -138Z" fill="#2A1C14"/>
+        <circle cx="-7" cy="-135" r="2.4" fill="#1B1B1B"/><circle cx="7" cy="-135" r="2.4" fill="#1B1B1B"/>
+        <path d="M-8 -126 Q0 -117 8 -126" stroke="#1B1B1B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="-12" cy="-127" r="3.5" fill="#E8613C" opacity=".35"/><circle cx="12" cy="-127" r="3.5" fill="#E8613C" opacity=".35"/>
+      </g>
+      <text x="0" y="24" text-anchor="middle" class="nm">Gabriel</text></g>
+      
+      <g transform="translate(146 300)"><g class="pp" style="animation-delay:0.35s">
+        <rect x="-14" y="-52" width="12" height="50" rx="4" fill="#1E2B33"/><rect x="2" y="-52" width="12" height="50" rx="4" fill="#1E2B33"/>
+        <rect x="-18" y="-7" width="17" height="8" rx="4" fill="#121212"/><rect x="1" y="-7" width="17" height="8" rx="4" fill="#121212"/>
+        <rect x="-31" y="-104" width="11" height="46" rx="5.5" fill="#2E8C82"/><circle cx="-25.5" cy="-57" r="6.5" fill="#8A5A3C"/>
+        <rect x="-23" y="-112" width="46" height="66" rx="17" fill="#2E8C82"/>
+        <g class="arm" style="animation-delay:0.35s">
+          <path d="M16 -102 L31 -134" stroke="#2E8C82" stroke-width="12" stroke-linecap="round"/>
+          <rect x="22" y="-150" width="19" height="17" rx="6" fill="#8A5A3C"/>
+          <rect x="27.5" y="-165" width="8" height="18" rx="4" fill="#8A5A3C"/>
+          <path d="M23 -144h17M23 -139h17" stroke="#00000030" stroke-width="1.5"/>
+        </g>
+        <rect x="-6" y="-120" width="12" height="10" fill="#8A5A3C"/>
+        <circle cx="0" cy="-134" r="20" fill="#8A5A3C"/>
+        <g fill="#16110D"><circle cx="-14" cy="-148" r="8"/><circle cx="-4" cy="-154" r="8.5"/><circle cx="8" cy="-153" r="8.5"/><circle cx="16" cy="-145" r="7.5"/><circle cx="-19" cy="-139" r="5.5"/><circle cx="20" cy="-136" r="5"/></g>
+        <circle cx="-7" cy="-135" r="2.4" fill="#1B1B1B"/><circle cx="7" cy="-135" r="2.4" fill="#1B1B1B"/>
+        <path d="M-8 -126 Q0 -117 8 -126" stroke="#1B1B1B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="-12" cy="-127" r="3.5" fill="#E8613C" opacity=".35"/><circle cx="12" cy="-127" r="3.5" fill="#E8613C" opacity=".35"/>
+      </g>
+      <text x="0" y="24" text-anchor="middle" class="nm">Calebe</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band roles"><div class="wrap">
+  <div class="role reveal"><b>Calebe</b><span>O rosto e o negociador</span><p>Aparece nos vídeos, atende clientes, faz as visitas, capta imóveis e conduz as negociações.</p></div>
+  <div class="role reveal"><b>Gabriel</b><span>Marketing</span><p>Marca, Instagram, fotos e vídeos, anúncios, roteiros de conteúdo e controle dos números.</p></div>
+  <div class="role reveal"><b>Mãe do Calebe</b><span>Corretora responsável (CRECI)</span><p>Assina as autorizações de venda, tem o CRECI dela nos anúncios, recebe a comissão e repassa a parte combinada.</p></div>
+</div></section>
+
+<section class="band" id="semana"><div class="wrap">
+  <h2>O passo a passo, dia a dia</h2>
+  <p style="color:var(--mut);margin-top:8px">Toque em qualquer passo para marcar. Fica registrado quem marcou e quando.</p>
+  <div class="rail" id="rail" style="margin-top:16px"></div>
+  <div id="days"></div>
+</div></section>
+
+<section class="band" id="metas" style="background:var(--sand)"><div class="wrap">
+  <h2>Metas da semana</h2>
+  <p style="color:var(--mut);margin-top:8px">Os números se atualizam sozinhos a partir dos passos marcados e da lista de proprietários.</p>
+  <div class="metas" id="metasBox"></div>
+</div></section>
+
+<section class="band" id="roteiros"><div class="wrap">
+  <h2>Roteiros prontos</h2>
+  <p style="color:var(--mut);margin-top:8px">Os trechos destacados vêm dos dados do perfil (no passo de quarta). Preencham uma vez e os textos se completam sozinhos.</p>
+  <div class="scripts" id="scripts"></div>
+  <h3 style="margin-top:30px">Quando o proprietário diz…</h3>
+  <div id="objs"></div>
+</div></section>
+
+<section class="band" id="captacao" style="background:var(--sand)"><div class="wrap">
+  <h2>Checklist da visita de captação</h2>
+  <p style="color:var(--mut);margin-top:8px">Use em toda visita. Quanto mais informação vocês saírem com ela, melhor o anúncio.</p>
+  <div class="cap">
+    <div class="capc reveal"><h3>Perguntar ao proprietário</h3><ul>
+      <li>Valor que ele quer e o mínimo que aceitaria.</li><li>Motivo da venda e se tem pressa.</li><li>Aceita financiamento? Aceita permuta?</li><li>O imóvel está quitado? Está no nome dele?</li><li>Tem matrícula, escritura e IPTU em dia? Só anotar; a mãe do Calebe confere depois.</li><li>Valor do condomínio e do IPTU.</li><li>Melhores horários para visita e quem tem a chave.</li></ul></div>
+    <div class="capc reveal"><h3>Fotografar e filmar</h3><ul>
+      <li>Fachada, de dia, com o céu aparecendo.</li><li>Todos os cômodos, com as luzes acesas e as janelas abertas.</li><li>Fotos na horizontal (portais) e vídeo na vertical (Reels e TikTok).</li><li>Vídeo-tour do Calebe andando e apresentando o imóvel.</li><li>Diferenciais: vista, área de lazer, varanda, armários planejados.</li><li>A rua e o que tem perto: mercado, escola, praça.</li></ul></div>
+    <div class="capc reveal"><h3>Antes de ir embora</h3><ul>
+      <li>Autorização de venda assinada, com a mãe do Calebe como corretora.</li><li>Combinar quando o proprietário recebe o primeiro retorno (por exemplo, em 7 dias).</li><li>Cadastrar o proprietário aqui embaixo, na lista, com status atualizado.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="proprietarios"><div class="wrap">
+  <h2>Proprietários</h2>
+  <p style="color:var(--mut);margin-top:8px">Cada contato vira um cartão. Mudem o status conforme a conversa avança; as metas acompanham.</p>
+  <div class="crm">
+    <form class="formc" id="ownForm" autocomplete="off">
+      <h3>Novo proprietário</h3>
+      <label class="f">Nome<input id="oNome" required maxlength="80"></label>
+      <label class="f">Contato<input id="oContato" maxlength="60" inputmode="tel"></label>
+      <label class="f">Endereço ou bairro<input id="oBairro" maxlength="100"></label>
+      <label class="f">Origem<select id="oOrigem"></select></label>
+      <label class="f">Status<select id="oStatus"></select></label>
+      <label class="f">Próximo passo<input id="oNext" maxlength="120"></label>
+      <button class="btn" type="submit">Adicionar</button>
+    </form>
+    <div>
+      <div class="funnel" id="funnel"></div>
+      <div class="chips" id="chips"></div>
+      <div class="owners" id="owners"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band rules" id="regras"><div class="wrap">
+  <div>
+    <h2>Regras para não ter problema</h2>
+    <ol>
+      <li><b>Nunca</b> anunciem um imóvel sem a autorização de venda assinada.</li>
+      <li><b>Todo</b> anúncio e post de imóvel leva o nome e o CRECI da mãe do Calebe.</li>
+      <li>Até ter o CRECI dele, o Calebe atende, mostra e conversa, mas quem assina como corretora é a mãe dele.</li>
+      <li>Nunca recebam sinal ou dinheiro de cliente na conta pessoal de vocês. Tudo passa pela corretora responsável.</li>
+      <li>Não prometam preço ou prazo de venda que não podem garantir.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Quando dar o próximo passo</h2>
+    <p style="margin-top:16px">Abram a empresa (CNPJ, contador, nome próprio da imobiliária) quando acontecer pelo menos um destes:</p>
+    <ol>
+      <li>A primeira ou a segunda comissão entrou e dá para pagar a abertura.</li>
+      <li>O Calebe recebeu o CRECI definitivo.</li>
+      <li>Vocês têm imóveis e clientes suficientes para que a divisão com a mãe do Calebe fique pesada.</li>
+    </ol>
+  </div>
+</div></section>
+<footer>Plano de Arrancada · Gabriel & Calebe · As marcações salvam na hora e aparecem para os dois.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+const DAYS=[
+ {id:'ter',dw:'Ter',dd:'01/12',date:'2026-12-01',title:'A conversa com a mãe do Calebe',goal:'Sair com tudo combinado para começar amanhã.',items:[
+  'Ela topa ser a corretora responsável enquanto o Calebe não tem o CRECI dele.',
+  'Autorizações de venda e anúncios vão no nome e no número de CRECI dela.',
+  'A comissão entra para ela e é repassada. Combinem a divisão (preencham abaixo).',
+  'Quem paga os custos (anúncio pago, impressão, combustível) e como se desconta isso.',
+  'Pedir o modelo de <b>autorização de venda</b> que ela usa e imprimir umas 10 cópias.',
+  'Perguntar se ela já tem imóveis na carteira que vocês podem divulgar desde já.',
+  'Calebe: confirmar a matrícula no curso de corretor e, assim que estiver matriculado, registrar o estágio no CRECI com ela como supervisora.',
+  'Escrever o combinado numa folha (ou no WhatsApp) e todo mundo dar o "de acordo".'],extra:'split'},
+ {id:'qua',dw:'Qua',dd:'02/12',date:'2026-12-02',title:'Nome, Instagram e WhatsApp',goal:'Ter a vitrine pronta para receber gente.',items:[
+  'Escolher o nome do perfil. No começo, usem a marca pessoal do Calebe (ex.: <i>Calebe | Imóveis na sua cidade</i>). O nome da imobiliária entra quando formalizarem.',
+  'Conferir se o @ está livre no Instagram e no TikTok.',
+  'Criar o Instagram como conta profissional (categoria: Corretor de imóveis).',
+  'Foto de perfil: o Calebe, de frente, fundo limpo, sorrindo.',
+  'Escrever a bio (modelo abaixo) com o CRECI da mãe do Calebe.',
+  'Instalar o WhatsApp Business num número só do trabalho e configurar a mensagem de saudação.',
+  'Criar 3 destaques: <i>Imóveis</i>, <i>Quem somos</i>, <i>Vende seu imóvel?</i>'],extra:'info'},
+ {id:'qui',dw:'Qui',dd:'03/12',date:'2026-12-03',title:'Dia de gravar em lote',goal:'Gravar 6 vídeos de uma vez para ter conteúdo a semana toda.',items:[
+  'Equipamento: celular, microfone de lapela barato e luz natural (perto da janela ou na rua).',
+  'Gravar na vertical, até 60 segundos, o Calebe falando direto para a câmera.',
+  'Começar cada vídeo com uma frase forte nos 3 primeiros segundos.',
+  'Gabriel edita com legenda na tela (o CapCut resolve).',
+  'Postar 1 vídeo por dia a partir de hoje.'],
+  videos:['"Prazer, sou o Calebe": quem é você e por que está entrando no mercado.',
+  '"Quanto custa morar no bairro X?": o Calebe caminhando pelo bairro.',
+  '"3 erros de quem vende o imóvel sozinho", falando direto com proprietários.',
+  '"Quanto de entrada preciso para financiar?": explicação simples.',
+  '"Bastidores: um dia procurando imóveis" (gravem na sexta, durante a prospecção).',
+  '"Quer vender seu imóvel? Eu faço o vídeo de graça": chamada direta para captação.']},
+ {id:'sex',dw:'Sex',dd:'04/12',date:'2026-12-04',title:'Prospecção: caçar imóveis',goal:'Abordar 30 proprietários.',items:[
+  'Rodar de carro ou a pé 2 ou 3 bairros escolhidos e fotografar toda placa de "vende-se" de proprietário, com o telefone.',
+  'Separar 15 anúncios de particulares na OLX e no Facebook Marketplace da região.',
+  'Mandar mensagem para todos usando o roteiro de proprietário.',
+  'Mandar a mensagem de indicação para amigos, família e contatos do WhatsApp.',
+  'Cadastrar cada contato na lista de proprietários desta página.',
+  'Agendar as visitas de captação para sábado.']},
+ {id:'sab',dw:'Sáb',dd:'05/12',date:'2026-12-05',title:'Visitas de captação e primeiro anúncio',goal:'Sair com autorizações assinadas e o primeiro imóvel no ar.',items:[
+  'Levar autorizações impressas, caneta, celular carregado, lapela e o checklist de captação.',
+  'Na visita, o Calebe conversa com o proprietário e o Gabriel faz as fotos e o vídeo.',
+  'Assinar a autorização de venda, com a mãe do Calebe como corretora.',
+  'Publicar o primeiro imóvel: Reels com tour, carrossel de fotos e anúncio grátis na OLX e no Marketplace.',
+  'Conferir que todo anúncio leva o nome e o CRECI da mãe do Calebe.']},
+ {id:'dom',dw:'Dom',dd:'06/12',date:'2026-12-06',title:'Revisão da semana',goal:'Olhar os números e planejar a semana 2.',items:[
+  'Conferir as metas da semana nesta página.',
+  'Ver qual vídeo teve mais visualizações e fazer mais daquele tipo.',
+  'Ver qual canal trouxe mais proprietários (rua, internet ou indicação) e dobrar nele.',
+  'Responder todo mundo que chamou no direct e no WhatsApp.',
+  'Definir as metas da semana 2.']}
+];
+DAYS.forEach(d=>{d.ids=d.items.map((_,i)=>d.id+'-'+(i+1));if(d.videos)d.vids=d.videos.map((_,i)=>'vid-'+(i+1));d.all=d.ids.concat(d.vids||[])});
+const ALL=DAYS.flatMap(d=>d.all);
+const ORIG=['Placa','OLX','Marketplace','Indicação','Instagram','Carteira da mãe do Calebe'];
+const ST=['Abordado','Respondeu','Visita marcada','Visita feita','Autorização assinada','Anunciado','Sem interesse'];
+const STAGES=[[0,'Terreno limpo'],[.03,'Fundação pronta'],[.08,'Placa fincada'],[.16,'Paredes subindo'],[.32,'Telhado no lugar'],[.46,'Chaminé'],[.56,'Porta instalada'],[.64,'Janelas no lugar'],[.72,'Caminho até a porta'],[.8,'Jardim plantado'],[.9,'Luzes acesas'],[1,'VENDIDO! Semana concluída']];
+const SCRIPTS=[
+ {t:'Mensagem para proprietário (placa ou anúncio na internet)',b:'Oi, tudo bem? Aqui é o Calebe, trabalho com venda de imóveis aqui em {cidade}. Vi que você está vendendo seu imóvel. Estou montando minha carteira e queria te fazer uma proposta: faço fotos e vídeo profissional do seu imóvel e divulgo no meu Instagram e nos portais, sem custo nenhum para você. Só tem comissão se vender. Posso passar aí para conhecer o imóvel essa semana?'},
+ {t:'Mensagem para amigos, família e contatos',b:'Gente, novidade! Comecei a trabalhar com imóveis junto com o Gabriel. Se você conhece alguém que quer vender ou comprar casa ou apartamento em {cidade}, me indica? Vou cuidar como se fosse da minha família. Me segue lá no Insta também: @{perfil}'},
+ {t:'Saudação do WhatsApp Business',b:'Oi! Aqui é o Calebe! Obrigado pelo contato! Me conta: você quer comprar, vender ou alugar? E em qual região? Já te respondo.'}];
+const BIO='Calebe | Imóveis em {cidade}\nTe ajudo a comprar ou vender seu imóvel sem dor de cabeça\nChama no WhatsApp\n{mae} · Corretora de Imóveis · CRECI {creci}';
+const OBJS=[
+ ['"Já tenho corretor."','"Que bom! Se ele não tiver exclusividade, posso divulgar também, com vídeo. Quanto mais gente vendo, mais rápido vende. Posso te mandar um exemplo do vídeo que faço?"'],
+ ['"Não quero pagar comissão."','"Entendo. Você só paga se eu trouxer o comprador e a venda sair. Até lá, foto, vídeo e divulgação são por minha conta."'],
+ ['"Vou vender sozinho."','"Tranquilo! Se em algumas semanas quiser ajuda, me chama. Posso te mandar umas dicas para o anúncio render mais?" E deixem o contato salvo para voltar depois.'],
+ ['"Quanto vale meu imóvel?"','"Vou pesquisar os imóveis parecidos vendidos aqui na região e te trago uma faixa de preço realista. Posso passar para ver o imóvel?"']];
+const PH={cidade:'sua cidade',perfil:'seuperfil',mae:'nome da mãe do Calebe',creci:'número'};
+
+let checks={},owners=[],split={mae:'',caleb:'',gabriel:''},info={cidade:'',perfil:'',mae:'',creci:''};
+let db=null,myId=null,myName='',unsubs=[],canWrite=true,live=false,filter='Todos',names={},prevFull={},first=true;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')})();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)};
+const cbSvg='<span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const item=(id,html)=>`<li><button type="button" class="it" role="checkbox" aria-checked="false" data-check="${id}">${cbSvg}<span class="tx">${html}</span><span class="who" data-who="${id}"></span></button></li>`;
+const fillTxt=(t,plain)=>t.replace(/\{(\w+)\}/g,(m,k)=>{const v=(info[k]||'').trim().replace(/^@/,'');return plain?(v||PH[k]):(v?esc(v):`<mark class="ph">${PH[k]}</mark>`)});
+
+/* build */
+$('#rail').innerHTML=DAYS.map(d=>`<a class="dcard${d.date===today?' today':''}" href="#dia-${d.id}" data-card="${d.id}">${d.date===today?'<span class="tag">Hoje</span>':''}<div class="dw">${d.dw}</div><div class="dd">${d.dd}</div><div class="dt">${d.title}</div><div class="mini"><i></i></div><div class="dn"></div></a>`).join('');
+$('#days').innerHTML=DAYS.map(d=>{
+ let x='';
+ if(d.extra==='split')x=`<div class="panel"><h4>Divisão da comissão</h4><div class="fields">${[['mae','Mãe do Calebe'],['caleb','Calebe'],['gabriel','Gabriel']].map(([k,l])=>`<label class="f">${l}<span class="pctin"><input type="number" min="0" max="100" step="1" inputmode="numeric" data-split="${k}">%</span></label>`).join('')}</div><div class="sum" id="sum"></div></div>`;
+ if(d.extra==='info')x=`<div class="panel"><h4>Dados do perfil (usados na bio e nos roteiros)</h4><div class="fields">${[['cidade','Cidade'],['perfil','@ do Instagram'],['mae','Nome da mãe do Calebe'],['creci','CRECI dela']].map(([k,l])=>`<label class="f">${l}<input data-info="${k}" maxlength="60"></label>`).join('')}</div></div><div class="panel" style="background:transparent;padding:0 0"><h4>Modelo de bio</h4><div class="quote" id="bio"></div><div class="row"><button type="button" class="btn sm" data-copy="bio">Copiar bio</button></div></div>`;
+ if(d.videos)x=`<div class="sub">6 ideias de vídeo: marquem quando gravar</div><ul class="list">${d.videos.map((v,i)=>item(d.vids[i],esc(v))).join('')}</ul>`;
+ return `<article class="day reveal" id="dia-${d.id}" data-day="${d.id}"><div class="stamp">CONCLUÍDO</div>
+ <div class="dhead"><div class="dbadge"><b>${d.dw}</b><small>${d.dd}</small></div><div><h3>${d.title}</h3><div class="dgoal"><b>Objetivo:</b> ${d.goal}</div></div><div class="dcount" data-count="${d.id}"></div></div>
+ <div class="dbody"><ul class="list">${d.items.map((t,i)=>item(d.ids[i],t)).join('')}</ul>${x}</div></article>`}).join('');
+$('#scripts').innerHTML=SCRIPTS.map((s,i)=>`<div class="script reveal"><h3>${s.t}</h3><div class="quote" data-script="${i}"></div><div><button type="button" class="btn sm" data-copy="s${i}">Copiar mensagem</button></div></div>`).join('');
+$('#objs').innerHTML=OBJS.map(o=>`<details class="obj"><summary>${o[0]}</summary><p>${o[1]}</p></details>`).join('');
+$('#oOrigem').innerHTML=ORIG.map(o=>`<option>${o}</option>`).join('');
+$('#oStatus').innerHTML=ST.map(o=>`<option>${o}</option>`).join('');
+
+/* paint */
+function stageFor(p){let s=STAGES[0][1];for(const [a,l] of STAGES)if(p>=a)s=l;return s}
+function paintTexts(){
+ const b=$('#bio');if(b)b.innerHTML=fillTxt(BIO);
+ document.querySelectorAll('[data-script]').forEach(el=>el.innerHTML=fillTxt(SCRIPTS[+el.dataset.script].b));
+}
+function fmtWhen(iso){try{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function paintWho(){
+ document.querySelectorAll('[data-who]').forEach(el=>{const c=checks[el.dataset.who];
+  el.textContent=c&&c.done?('Marcado'+(c.byName?' por '+String(c.byName).split(' ')[0]:'')+(c.at?' · '+fmtWhen(c.at):'')):''});
+}
+function paint(){
+ document.querySelectorAll('[data-check]').forEach(el=>el.setAttribute('aria-checked',checks[el.dataset.check]?.done?'true':'false'));
+ let done=0;
+ DAYS.forEach(d=>{
+  const n=d.all.filter(id=>checks[id]?.done).length,t=d.all.length,full=n===t;done+=n;
+  const card=document.querySelector(`[data-card="${d.id}"]`);card.querySelector('.mini i').style.width=(n/t*100)+'%';card.querySelector('.dn').textContent=n+' de '+t;card.classList.toggle('full',full);
+  document.querySelector(`[data-count="${d.id}"]`).textContent=n+'/'+t;
+  const art=document.querySelector(`[data-day="${d.id}"]`);
+  if(full&&!prevFull[d.id]&&!first){art.classList.add('anim');setTimeout(()=>art.classList.remove('anim'),700);toast(d.dw+' concluída. Bora!')}
+  art.classList.toggle('done',full);prevFull[d.id]=full;
+ });
+ const p=ALL.length?done/ALL.length:0;
+ $('#pct').textContent=Math.round(p*100)+'%';$('#pctl').textContent=done+' de '+ALL.length+' passos';$('#pbar').style.width=(p*100)+'%';$('#stage').textContent=stageFor(p);
+ document.querySelectorAll('#house .part').forEach(el=>el.classList.toggle('on',p>=+el.dataset.at));
+ $('#house').classList.toggle('lit',p>=.9);
+ const sold=p>=1,h=$('#house');if(sold!==h.classList.contains('sold')){h.classList.toggle('sold',sold);$('#signTxt').textContent=sold?'VENDIDO':'VENDE-SE'}
+ paintMetas();paintWho();
+}
+function idx(o){const i=ST.indexOf(o.status);return i<0?0:i}
+function paintMetas(){
+ const ter=DAYS[0].ids.every(id=>checks[id]?.done),qua=['qua-3','qua-4','qua-5'].every(id=>checks[id]?.done);
+ const vids=DAYS[2].vids.filter(id=>checks[id]?.done).length;
+ const act=owners.filter(o=>o.status!=='Sem interesse');
+ const vis=act.filter(o=>idx(o)>=3).length,aut=act.filter(o=>idx(o)>=4).length,anu=act.filter(o=>idx(o)>=5).length;
+ const M=[['Acordo com a mãe do Calebe fechado',ter?1:0,1,'Todos os passos de terça marcados'],['Perfil no Instagram no ar',qua?1:0,1,'Instagram, foto e bio marcados na quarta'],['Vídeos gravados',vids,6,'Ideias de vídeo marcadas na quinta'],['Proprietários abordados',owners.length,30,'Cartões na lista de proprietários'],['Visitas de captação feitas',vis,5,'Status "Visita feita" ou além'],['Autorizações de venda assinadas',aut,3,'Meta: 2 a 3'],['Primeiro imóvel anunciado',anu,1,'Status "Anunciado"']];
+ $('#metasBox').innerHTML=M.map(([l,v,t,s])=>`<div class="meta${v>=t?' hit':''}"><div class="mt"><span>${l}</span><span class="mv">${v}<small>/${t}</small></span></div><div class="mini"><i style="width:${Math.min(100,v/t*100)}%"></i></div><div class="src">${s}</div></div>`).join('');
+ const F=[['Abordados',owners.length],['Responderam',act.filter(o=>idx(o)>=1).length],['Visita marcada',act.filter(o=>idx(o)>=2).length],['Visita feita',vis],['Autorização',aut],['Anunciados',anu]];
+ const mx=Math.max(1,owners.length);
+ $('#funnel').innerHTML='<h3 style="margin-bottom:8px">Funil</h3>'+F.map(([l,v])=>`<div class="fr"><span>${l}</span><div class="fb"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('');
+}
+function renderOwners(){
+ const cnt={};owners.forEach(o=>cnt[o.status]=(cnt[o.status]||0)+1);
+ $('#chips').innerHTML=['Todos',...ST].filter(s=>s==='Todos'||cnt[s]).map(s=>`<button type="button" class="chip" aria-pressed="${filter===s}" data-filter="${s}">${s} ${s==='Todos'?owners.length:cnt[s]}</button>`).join('');
+ const list=owners.filter(o=>filter==='Todos'||o.status===filter);
+ $('#owners').innerHTML=list.length?list.map(o=>`<div class="own"><div class="on1">${esc(o.nome)}</div><div class="meta2">${esc([o.bairro,o.origem].filter(Boolean).join(' · '))}${o.contato?'<br>'+esc(o.contato):''}</div>${o.proximo?`<div class="nx"><b>Próximo:</b> ${esc(o.proximo)}</div>`:''}<div class="ft"><select data-status="${esc(o.id)}" aria-label="Status de ${esc(o.nome)}">${ST.map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select><button type="button" class="del" data-del="${esc(o.id)}">Remover</button></div></div>`).join('')
+  :`<div class="empty">${owners.length?'Nenhum proprietário com esse status.':'Nenhum proprietário ainda. Na sexta, cada placa de "vende-se" vira um cartão aqui.'}</div>`;
+ paintMetas();
+}
+function paintInputs(){
+ document.querySelectorAll('[data-split]').forEach(el=>{if(document.activeElement!==el)el.value=split[el.dataset.split]??''});
+ document.querySelectorAll('[data-info]').forEach(el=>{if(document.activeElement!==el)el.value=info[el.dataset.info]??''});
+ const s=['mae','caleb','gabriel'].reduce((a,k)=>a+(+split[k]||0),0),any=['mae','caleb','gabriel'].some(k=>split[k]!==''&&split[k]!=null);
+ const el=$('#sum');if(el){el.textContent=any?(s===100?'Fecha 100%. Combinado!':'Soma: '+s+'%. Precisa fechar 100%.'):'Preencham os três percentuais.';el.classList.toggle('bad',any&&s!==100)}
+ paintTexts();
+}
+
+/* escrita */
+const queues={};
+function write(path,fn){queues[path]=(queues[path]||Promise.resolve()).then(fn).catch(onErr)}
+function onErr(e){const c=e&&e.code;
+ if(c==='permission-denied'){canWrite=false;banner('O banco de dados recusou a gravação. As regras do Firestore precisam liberar leitura e escrita.');}
+ else if(c==='resource-exhausted')toast('Limite do plano gratuito atingido por hoje.');
+ else toast('Não deu para salvar agora. Tentem de novo.');}
+function banner(m){const b=$('#banner');b.textContent=m;b.classList.add('show')}
+function guard(){if(!canWrite){toast('Acesso só de leitura.');return false}return true}
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-check]');
+ if(c){if(!guard())return;const id=c.dataset.check,v=!checks[id]?.done;checks[id]={done:v,by:myId,byName:myName,at:new Date().toISOString()};paint();
+  if(db)write('checks/'+id,()=>db.doc('checks/'+id).set({done:v,by:myId||'',byName:myName||'',at:checks[id].at}));return}
+ const cp=e.target.closest('[data-copy]');
+ if(cp){const k=cp.dataset.copy,t=k==='bio'?fillTxt(BIO,true):fillTxt(SCRIPTS[+k.slice(1)].b,true);
+  navigator.clipboard.writeText(t).then(()=>toast('Copiado!'),()=>toast('Não deu para copiar. Selecione o texto e copie.'));return}
+ const f=e.target.closest('[data-filter]');if(f){filter=f.dataset.filter;renderOwners();return}
+ const d=e.target.closest('[data-del]');
+ if(d){if(!guard())return;if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='Confirmar?';setTimeout(()=>{d.classList.remove('arm');d.textContent='Remover'},3000);return}
+  const id=d.dataset.del;owners=owners.filter(o=>o.id!==id);renderOwners();if(db)write('owners/'+id,()=>db.doc('owners/'+id).delete());}
+});
+document.addEventListener('change',e=>{
+ const s=e.target.closest('[data-status]');if(!s)return;if(!guard())return;
+ const id=s.dataset.status,o=owners.find(x=>x.id===id);if(!o)return;o.status=s.value;renderOwners();
+ if(db)write('owners/'+id,()=>db.doc('owners/'+id).update({status:s.value}));
+});
+const timers={};
+document.addEventListener('input',e=>{
+ const sp=e.target.closest('[data-split]'),inf=e.target.closest('[data-info]');
+ if(sp){split[sp.dataset.split]=sp.value===''?'':Math.max(0,Math.min(100,+sp.value));paintInputs();
+  clearTimeout(timers.s);timers.s=setTimeout(()=>{if(db&&canWrite)write('config/split',()=>db.doc('config/split').set({...split}))},700)}
+ if(inf){info[inf.dataset.info]=inf.value.slice(0,60);paintTexts();
+  clearTimeout(timers.i);timers.i=setTimeout(()=>{if(db&&canWrite)write('config/info',()=>db.doc('config/info').set({...info}))},700)}
+});
+$('#ownForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!guard())return;
+ const o={nome:$('#oNome').value.trim().slice(0,80),contato:$('#oContato').value.trim().slice(0,60),bairro:$('#oBairro').value.trim().slice(0,100),origem:$('#oOrigem').value,status:$('#oStatus').value,proximo:$('#oNext').value.trim().slice(0,120),createdAt:new Date().toISOString(),by:myId||'',byName:myName||''};
+ if(!o.nome)return;
+ e.target.reset();$('#oNome').focus();
+ if(db){try{await db.collection('owners').add(o);toast('Proprietário adicionado.')}catch(err){onErr(err)}}
+ else{owners.unshift({...o,id:'tmp'+Date.now()});renderOwners();toast('Adicionado (não salvo).')}
+});
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ao vivo */
+function setLive(state,txt){const l=$('#live');l.classList.remove('on','off');if(state)l.classList.add(state);$('#liveTx').textContent=txt}
+paint();renderOwners();paintInputs();first=false;
+const cfg=window.FIREBASE_CONFIG;
+const quem=$('#quem');
+try{myName=localStorage.getItem('quem')||''}catch(e){}
+quem.value=myName;quem.parentElement.classList.toggle('need',!myName);
+quem.addEventListener('change',()=>{myName=quem.value;myId=myName;quem.parentElement.classList.toggle('need',!myName);try{localStorage.setItem('quem',myName)}catch(e){}});
+myId=myName;
+if(typeof firebase==='undefined'||!cfg||!cfg.apiKey){
+ setLive('off','Sem banco');banner('Não foi possível carregar o banco de dados. Confira a internet e o arquivo firebase-config.js.');
+}else{
+ firebase.initializeApp(cfg);db=firebase.firestore();
+ first=true;
+ const tm=setTimeout(()=>{if(!live)setLive('off','Sem conexão ainda')},10000);
+ const ok=sn=>{if(!sn.metadata.fromCache){live=true;clearTimeout(tm);setLive('on','Ao vivo')}};
+ const err=e=>{clearTimeout(tm);setLive('off','Sem acesso');if(e&&e.code==='permission-denied'){canWrite=false;banner('O banco de dados recusou o acesso. As regras do Firestore precisam liberar leitura e escrita.')}};
+ db.collection('checks').onSnapshot(sn=>{checks={};sn.docs.forEach(d=>checks[d.id]=d.data());paint();first=false;ok(sn)},err);
+ db.collection('owners').onSnapshot(sn=>{owners=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));renderOwners();ok(sn)},err);
+ db.doc('config/split').onSnapshot(sn=>{if(sn.exists)split={...split,...sn.data()};paintInputs()},err);
+ db.doc('config/info').onSnapshot(sn=>{if(sn.exists)info={...info,...sn.data()};paintInputs()},err);
+}
+}
+</script>
+</body>
+</html>
