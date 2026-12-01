@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Só os e-mails desta lista podem ler e escrever no plano.
+    // Troque pelos e-mails do Google de vocês (em letras minúsculas).
+    function permitido() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'EMAIL_DO_GABRIEL@gmail.com',
+          'EMAIL_DO_CALEBE@gmail.com'
+        ];
+    }
+
+    match /{document=**} {
+      allow read, write: if permitido();
+    }
+  }
+}
